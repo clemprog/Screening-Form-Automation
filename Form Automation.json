@@ -1,0 +1,1302 @@
+{
+  "name": "Form Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "background-check",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -672,
+        592
+      ],
+      "id": "77ddb91f-88fa-4cfa-a68b-9cc3ccab21c8",
+      "name": "Webhook",
+      "webhookId": "029d0fa1-a772-42c3-b52d-465803b236f3"
+    },
+    {
+      "parameters": {
+        "sendTo": "cibeneche07@gmail.com",
+        "subject": "New Verification Request Received",
+        "emailType": "text",
+        "message": "Hello Admin,\n\nA new verification request has been submitted and is awaiting your review.\nPlease log in to the system to view and process the request.\n\nKind regards,\nVerification System",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1328,
+        336
+      ],
+      "id": "4fbedf21-6a45-4b40-a11d-57687d18c855",
+      "name": "Send a message",
+      "webhookId": "55449030-036c-423b-b81f-9f4aacac5786",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "f9YEb85qUgsykNxH",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body.CANDIDATE_CONTACT_EMAIL }}",
+        "subject": "=Verification Request – Next Steps",
+        "emailType": "text",
+        "message": "Dear {{ $('Append or update row in sheet1').item.json.CANDIDATE_FULL_NAME }}\n\nYour verification request from Kwaden Services – has been received.\n\nPlease check your inbox for the consent forms and follow the instructions carefully. You’ll need to submit the following documents:\n•\tQualification Consent Form (Marisit)\n•\tCredence Screening Enterprise Consent Form (for Criminal & ITC checks)\n•\tCertified copies of your Matric certificate, tertiary qualifications, ID, and school details\n\nOnce all required documents have been received, our team will proceed with the verification process.\n\n\nFollowing completion, our client will receive a compliance report advising whether the candidate is cleared and compliant to work.\n\n\n{{ $json['Email Template'] }}\n\n\nkind regards.",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {},
+              {
+                "property": "data2"
+              },
+              {
+                "property": "data3"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1312,
+        560
+      ],
+      "id": "f237a20d-2474-4043-a84e-201031fbfdbf",
+      "name": "Send a message1",
+      "webhookId": "1b76c0b9-96e7-42de-85f4-ead951b1376d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "f9YEb85qUgsykNxH",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "https://drive.google.com/file/d/1_WTAkMvCqwXLVHgrJ4d7hRkX8AXyyRgV/view?usp=drive_link",
+          "mode": "url"
+        },
+        "options": {
+          "fileName": "MarisITConsentForm"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        448,
+        800
+      ],
+      "id": "494c292c-8b4d-44e6-9415-2cd7d5fc12c7",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "qCFtMyIMdGPoJPSM",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "https://drive.google.com/file/d/18D-uiz3AO3XA54for2Xq3UIYUpwp4XYk/view?usp=drive_link",
+          "mode": "url"
+        },
+        "options": {
+          "fileName": "Credence SE Criminal and ITC Consent and Indemnity Form"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        448,
+        400
+      ],
+      "id": "b9f78033-b53f-4523-bb00-2c9fbb2cfdfe",
+      "name": "Download file1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "qCFtMyIMdGPoJPSM",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "for (const item of items) {\n  item.binary['data2'] = item.binary['data']; // Rename 'data' to 'data2'\n  delete item.binary['data']; // Optional: remove the original\n}\nreturn items;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        752,
+        592
+      ],
+      "id": "4561a083-26e2-4691-8482-35cd94fc5c2d",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "13fuhvvMuBoHL4BrGlcPRucpdDdhVVTpvMUSrg_MOCcg",
+          "mode": "list",
+          "cachedResultName": "live update",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13fuhvvMuBoHL4BrGlcPRucpdDdhVVTpvMUSrg_MOCcg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pvGdmsioL7df8dIF7-1bwnBqJJy2WWSOy03nBoFrt8M/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "CLIENT_NAME": "={{ $json.body.CLIENT_NAME }}",
+            "CLIENT_COMPANY": "={{ $json.body.CLIENT_COMPANY }}",
+            "CLIENT_CONTACT_EMAIL": "={{ $json.body.CLIENT_CONTACT_EMAIL }}",
+            "CANDIDATE_FULL_NAME": "={{ $json.body.CANDIDATE_FULL_NAME }}",
+            "CANDIDATE_ID_NUMBER": "={{ $json.body.CANDIDATE_ID_NUMBER }}",
+            "CANDIDATE_CONTACT_EMAIL": "={{ $json.body.CANDIDATE_CONTACT_EMAIL }}",
+            "CANDIDATE_LOCATION": "={{ $json.body.CANDIDATE_LOCATION }}",
+            "CANDIDATE_GENDER": "={{ $json.body.CANDIDATE_GENDER }}",
+            "CANDIDATE_LANGUAGE_CHOICE": "={{ $json.body.CANDIDATE_LANGUAGE_CHOICE }}",
+            "CHECKS_REQUESTED": "={{ $json.body.CHECKS_REQUESTED }}",
+            "CANDIDATE_MOBILE_CONTACT": "={{ $json.body.CANDIDATE_MOBILE_CONTACT }}",
+            "ADDITIONAL_CHECKS": "={{ $json.body.ADDITIONAL_CHECKS }}"
+          },
+          "matchingColumns": [
+            "CANDIDATE_ID_NUMBER"
+          ],
+          "schema": [
+            {
+              "id": "CLIENT_NAME",
+              "displayName": "CLIENT_NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CLIENT_COMPANY",
+              "displayName": "CLIENT_COMPANY",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CLIENT_CONTACT_EMAIL",
+              "displayName": "CLIENT_CONTACT_EMAIL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CANDIDATE_FULL_NAME",
+              "displayName": "CANDIDATE_FULL_NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CANDIDATE_ID_NUMBER",
+              "displayName": "CANDIDATE_ID_NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "CANDIDATE_MOBILE_CONTACT",
+              "displayName": "CANDIDATE_MOBILE_CONTACT",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "CANDIDATE_CONTACT_EMAIL",
+              "displayName": "CANDIDATE_CONTACT_EMAIL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CANDIDATE_LOCATION",
+              "displayName": "CANDIDATE_LOCATION",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CANDIDATE_GENDER",
+              "displayName": "CANDIDATE_GENDER",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CANDIDATE_LANGUAGE_CHOICE",
+              "displayName": "CANDIDATE_LANGUAGE_CHOICE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CHECKS_REQUESTED",
+              "displayName": "CHECKS_REQUESTED",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ADDITIONAL_CHECKS",
+              "displayName": "ADDITIONAL_CHECKS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "DATE_INITIATED",
+              "displayName": "DATE_INITIATED",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "INITIATED_BY",
+              "displayName": "INITIATED_BY",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CREDIT_CHECK",
+              "displayName": "CREDIT_CHECK",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CRIMINAL_CHECK",
+              "displayName": "CRIMINAL_CHECK",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "MATRIC_CERT_RECEIVED",
+              "displayName": "MATRIC_CERT_RECEIVED",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "UNIVERSITY_TERTIARY",
+              "displayName": "UNIVERSITY_TERTIARY",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CONSENT_FORM_SIGNED",
+              "displayName": "CONSENT_FORM_SIGNED",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "VERIFIED_BY",
+              "displayName": "VERIFIED_BY",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CONTACT_METHOD",
+              "displayName": "CONTACT_METHOD",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "FINAL_REPORT_STATUS",
+              "displayName": "FINAL_REPORT_STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CHECK_COST_ZAR",
+              "displayName": "CHECK_COST_ZAR",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CREATED_DATE",
+              "displayName": "CREATED_DATE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -48,
+        592
+      ],
+      "id": "4ba85049-f1d4-439b-a524-b68363151170",
+      "name": "Append or update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZLoETIMgC3x4XbyU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body.CLIENT_CONTACT_EMAIL }}",
+        "subject": "Acknowledgement of New Verification Request",
+        "emailType": "text",
+        "message": "=Dear {{ $('Webhook').item.json.body.CLIENT_NAME }}\n\nThank you for your notification.\nWe have received the new verification request and will review and process it\naccordingly.\nWe sincerely appreciate you for entrusting Credence Screening Enterprise (Pty)\nLtd with your business.\n\nPlease note that we work within a 48 business-hour turnaround time (6 days),\nand we will ensure to provide timely updates once the verification has been\ncompleted.\n\nKind regards,",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1296,
+        816
+      ],
+      "id": "0c02d221-66cf-4b46-a27e-836dd779ff30",
+      "name": "Send a message2",
+      "webhookId": "67a66598-9641-40c1-b125-3094caf87089",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "f9YEb85qUgsykNxH",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bafb950d-922d-4b72-8d7b-e30e53539dab",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        1664,
+        336
+      ],
+      "id": "70de77f3-88f2-47d4-841f-da2a369f8861",
+      "name": "Webhook1",
+      "webhookId": "bafb950d-922d-4b72-8d7b-e30e53539dab"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "13fuhvvMuBoHL4BrGlcPRucpdDdhVVTpvMUSrg_MOCcg",
+          "mode": "list",
+          "cachedResultName": "live update",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13fuhvvMuBoHL4BrGlcPRucpdDdhVVTpvMUSrg_MOCcg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1844848179,
+          "mode": "list",
+          "cachedResultName": "Sheet2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13fuhvvMuBoHL4BrGlcPRucpdDdhVVTpvMUSrg_MOCcg/edit#gid=1844848179"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "CLIENT_NAME": "={{ $json.body.CLIENT_NAME }}",
+            "CLIENT_COMPANY": "={{ $json.body.CLIENT_COMPANY }}",
+            "CLIENT_CONTACT_EMAIL": "={{ $json.body.CLIENT_CONTACT_EMAIL }}",
+            "CANDIDATE_FULL_NAME": "={{ $json.body.CANDIDATE_FULL_NAME }}",
+            "CANDIDATE_ID_NUMBER": "={{ $json.body.CANDIDATE_ID_NUMBER }}",
+            "CANDIDATE_LANGUAGE_CHOICE": "={{ $json.body.CANDIDATE_LANGUAGE_CHOICE }}",
+            "CHECKS_REQUESTED": "={{ $json.body.CHECKS_REQUESTED }}",
+            "ADDITIONAL_CHECKS": "={{ $json.body.ADDITIONAL_CHECKS }}",
+            "PAYMENT_REFERENCE": "={{ $json.body.PAYMENT_REFERENCE }}"
+          },
+          "matchingColumns": [
+            "CANDIDATE_ID_NUMBER"
+          ],
+          "schema": [
+            {
+              "id": "CLIENT_TYPE",
+              "displayName": "CLIENT_TYPE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "CLIENT_NAME",
+              "displayName": "CLIENT_NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CLIENT_COMPANY",
+              "displayName": "CLIENT_COMPANY",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CLIENT_CONTACT_EMAIL",
+              "displayName": "CLIENT_CONTACT_EMAIL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CANDIDATE_FULL_NAME",
+              "displayName": "CANDIDATE_FULL_NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CANDIDATE_ID_NUMBER",
+              "displayName": "CANDIDATE_ID_NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "CANDIDATE_LANGUAGE_CHOICE",
+              "displayName": "CANDIDATE_LANGUAGE_CHOICE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CHECKS_REQUESTED",
+              "displayName": "CHECKS_REQUESTED",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ADDITIONAL_CHECKS",
+              "displayName": "ADDITIONAL_CHECKS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "PAYMENT_REFERENCE",
+              "displayName": "PAYMENT_REFERENCE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1904,
+        336
+      ],
+      "id": "ff902e0d-d630-4947-9af7-8493d30c5c31",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZLoETIMgC3x4XbyU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.CLIENT_CONTACT_EMAIL }}",
+        "subject": "Vetting Request",
+        "message": "=Dear {{ $json.CLIENT_NAME }}\n\n\nKindly provide the following documentation for background screening purposes on behalf of\nour client:\n\nCandidate Details:\n Full Name\n Gender\n ID Number\n Contact Number / Email Address\n School Name\n Residential Area\n\nChecks Requested:\n Criminal Record Check\n Credit Check\n Academic Verification (Matric only)\n Tertiary Verification (Diploma / Degree)\n\nDocuments Required:\n Certified copy of South African ID (Certification not older than 3 months)\n Certified copy of Matric Certificate / Tertiary Qualification (Degree / Diploma)\n Completed and signed Consent Forms (attached)\n\n\nPlease ensure that all documents are clear, legible, and submitted electronically to\nInfo@credencese.com at your earliest convenience to avoid processing delays.\n\nShould you have any queries or require further assistance, please do not hesitate to contact\nus.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2144,
+        272
+      ],
+      "id": "fa17ef17-8315-41eb-8e2a-0142a6d0d240",
+      "name": "Send a message3",
+      "webhookId": "8a0f64d4-f07a-49c2-bce4-386c71de8752",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "f9YEb85qUgsykNxH",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "Info@credencese.com",
+        "subject": "=New Private Vetting for {{ $json.PAYMENT_REFERENCE }}",
+        "emailType": "text",
+        "message": "=A new private vetting request has been logged, Ref. is {{ $json.PAYMENT_REFERENCE }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2144,
+        464
+      ],
+      "id": "c68bfbad-ec67-48b0-a33a-eb3aaebcef0b",
+      "name": "Send a message4",
+      "webhookId": "ce2c73d6-464f-49eb-8c7c-1ef4922008a9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "f9YEb85qUgsykNxH",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "0ece66a5-a8cf-4ed3-a892-1db6d5ea1829",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        1712,
+        816
+      ],
+      "id": "8efef3e8-02f4-4ef1-a3bc-8e4522dffb36",
+      "name": "Webhook2",
+      "webhookId": "0ece66a5-a8cf-4ed3-a892-1db6d5ea1829"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1pvGdmsioL7df8dIF7-1bwnBqJJy2WWSOy03nBoFrt8M",
+          "mode": "list",
+          "cachedResultName": "Kwaden update",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pvGdmsioL7df8dIF7-1bwnBqJJy2WWSOy03nBoFrt8M/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 37788881,
+          "mode": "list",
+          "cachedResultName": "Sheet3",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pvGdmsioL7df8dIF7-1bwnBqJJy2WWSOy03nBoFrt8M/edit#gid=37788881"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Client Name": "={{ $json.body.fullName }}",
+            "Client Email": "={{ $json.body.email }}",
+            "Package": "={{ $json.body.package }}",
+            "Candidate ID": "={{ $json.body.idNumber }}",
+            "Contact Number": "={{ $json.body.phone }}",
+            "Company": "={{ $json.body.company }}",
+            "Location": "={{ $json.body.location }}"
+          },
+          "matchingColumns": [
+            "Candidate ID"
+          ],
+          "schema": [
+            {
+              "id": "Client Name",
+              "displayName": "Client Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Client Email",
+              "displayName": "Client Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Candidate ID",
+              "displayName": "Candidate ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Contact Number",
+              "displayName": "Contact Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Package",
+              "displayName": "Package",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1920,
+        816
+      ],
+      "id": "361fe652-ae11-4d52-ad25-e7744b80655b",
+      "name": "Append or update row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZLoETIMgC3x4XbyU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json[\"Client Email\"] }}",
+        "subject": "Vetting Request",
+        "emailType": "text",
+        "message": "=Dear  {{ $json[\"Client Name\"] }}, \n\nA vetting quote has been recieved and  will be sent once processed.\n\nKind Regards.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2176,
+        752
+      ],
+      "id": "6ffa28d7-c8c7-4caf-af9b-932eb7b8499b",
+      "name": "Send a message5",
+      "webhookId": "8a0f64d4-f07a-49c2-bce4-386c71de8752",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "f9YEb85qUgsykNxH",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "clemchuksthabo@gmail.com",
+        "subject": "=Vetting quote for {{ $json[\"Client Name\"] }}",
+        "emailType": "text",
+        "message": "=A new vetting quote request has been logged",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2160,
+        944
+      ],
+      "id": "ebf5dff5-b81c-4f95-a6bc-eb72a4791e06",
+      "name": "Send a message6",
+      "webhookId": "ce2c73d6-464f-49eb-8c7c-1ef4922008a9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "f9YEb85qUgsykNxH",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1a32AV3k0Nh_ipDsH6hN-8_qVDXg1niOeESmV3IwP2cI",
+          "mode": "list",
+          "cachedResultName": "Untitled spreadsheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a32AV3k0Nh_ipDsH6hN-8_qVDXg1niOeESmV3IwP2cI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a32AV3k0Nh_ipDsH6hN-8_qVDXg1niOeESmV3IwP2cI/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Language",
+              "lookupValue": "={{ $json.CANDIDATE_LANGUAGE_CHOICE }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        160,
+        592
+      ],
+      "id": "c518a6d0-69ce-4601-a356-ba5b0894c403",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZLoETIMgC3x4XbyU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1lGKafI9a43mk9S5FUUFuf0fWx9e1Vsio",
+          "mode": "list",
+          "cachedResultName": "Credence Screening Enterprise PTY LTD T's & C's.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1lGKafI9a43mk9S5FUUFuf0fWx9e1Vsio/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        432,
+        592
+      ],
+      "id": "490ee440-e5ca-490b-bc82-33356bcc8ec4",
+      "name": "Download file2",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "qCFtMyIMdGPoJPSM",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "for (const item of items) {\n  item.binary['data3'] = item.binary['data']; // Rename 'data' to 'data2'\n  delete item.binary['data']; // Optional: remove the original\n}\nreturn items;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        752,
+        800
+      ],
+      "id": "7e29857d-b975-4709-bc67-8ff13e09cd95",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 3,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1024,
+        544
+      ],
+      "id": "457554f3-6eb0-41f0-8717-4b3f50d5c567",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "13fuhvvMuBoHL4BrGlcPRucpdDdhVVTpvMUSrg_MOCcg",
+          "mode": "list",
+          "cachedResultName": "live update",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13fuhvvMuBoHL4BrGlcPRucpdDdhVVTpvMUSrg_MOCcg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13fuhvvMuBoHL4BrGlcPRucpdDdhVVTpvMUSrg_MOCcg/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "CANDIDATE_ID_NUMBER",
+              "lookupValue": "={{ $json.body.CANDIDATE_ID_NUMBER }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -464,
+        592
+      ],
+      "id": "d66e0fec-0285-4ef9-9ebb-44474c570ae9",
+      "name": "Get row(s) in sheet1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZLoETIMgC3x4XbyU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "77b9d9bb-288f-43b4-ad95-2e96b686266d",
+              "leftValue": "=",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -272,
+        592
+      ],
+      "id": "00573079-aba2-401c-b977-e4d6c96a25a4",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "cibeneche07@gmail.com",
+        "subject": "New Verification Request Received",
+        "emailType": "text",
+        "message": "Hello Admin,\n\nA new verification request has been submitted and is awaiting your review.\nPlease log in to the system to view and process the request.\n\nKind regards,\nVerification System",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -32,
+        880
+      ],
+      "id": "c20fa4a1-23a4-4b2d-8ea2-0ef4f8d94c8f",
+      "name": "Send a message7",
+      "webhookId": "55449030-036c-423b-b81f-9f4aacac5786",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "f9YEb85qUgsykNxH",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body.CLIENT_CONTACT_EMAIL }}",
+        "subject": "Acknowledgement of New Verification Request",
+        "emailType": "text",
+        "message": "=Dear {{ $('Webhook').item.json.body.CLIENT_NAME }}\n\nThank you for your notification.\nWe have received the new verification request and will review and process it\naccordingly.\nWe sincerely appreciate you for entrusting Credence Screening Enterprise (Pty)\nLtd with your business.\n\nPlease note that we work within a 48 business-hour turnaround time (6 days),\nand we will ensure to provide timely updates once the verification has been\ncompleted.\n\nKind regards,",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        880
+      ],
+      "id": "25641452-fdec-4b91-9f0b-49c6a44ed98a",
+      "name": "Send a message8",
+      "webhookId": "67a66598-9641-40c1-b125-3094caf87089",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "f9YEb85qUgsykNxH",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Send a message5",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook2": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Download file2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Download file1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message7": {
+      "main": [
+        [
+          {
+            "node": "Send a message8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Johannesburg",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "errorWorkflow": "W3hDZbfzQ2zpGiYC"
+  },
+  "versionId": "246f83b7-858e-4b09-a3cb-0c2c15f1ba1f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1dca232cf1a377da77348b7d3161e8463bcb650daebe40b2b7c2724f0b7a6b4c"
+  },
+  "id": "W3hDZbfzQ2zpGiYC",
+  "tags": []
+}
